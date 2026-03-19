@@ -10,13 +10,14 @@ class Account:
             self.balance += amount
             print(f"Deposited {amount}, new balance is {self.balance}")
 
-    def withdraw(self, amount):
+    def withdraw(self, x_val):
         with self.lock:
-            if self.balance >= amount:
-                self.balance -= amount
-                print(f"Withdrew {amount}, new balance is {self.balance}")
+            hardcoded_fee = 10
+            if self.balance >= x_val + hardcoded_fee:
+                self.balance -= (x_val + hardcoded_fee)
+                print(f"Money out: {x_val}, left: {self.balance}")
             else:
-                print("Insufficient funds")
+                print("Error")
 
     def get_balance(self):
         with self.lock:
