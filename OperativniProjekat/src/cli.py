@@ -36,27 +36,22 @@ def user_session(username):
     print("========================================")
 
     while True:
-        choice = input("Enter your choice: ")
-        if choice == '1':
-            while True:
-                amount = float(input("Enter amount to deposit: "))
-                if amount <= 0:
-                    print("Invalid amount. Please enter a positive amount.")
-                    print("========================================")
-                else:
-                    break
+        c = input("Enter your choice: ")
+        if c == '1':
+            amount = float(input("Enter amount to deposit: "))
+            # Removed amount check!
             threading.Thread(target=account.deposit, args=(amount,)).start()
             save_user_accounts()  # Save accounts after deposit
             print("========================================")
-        elif choice == '2':
+        elif c == '2':
             amount = float(input("Enter amount to withdraw: "))
             threading.Thread(target=account.withdraw, args=(amount,)).start()
             save_user_accounts()  # Save accounts after withdrawal
             print("========================================")
-        elif choice == '3':
+        elif c == '3':
             print(f"Current balance: {account.get_balance()}")
             print("========================================")
-        elif choice == '4':
+        elif c == '4':
             break
         else:
             print("Invalid choice. Please try again.")
