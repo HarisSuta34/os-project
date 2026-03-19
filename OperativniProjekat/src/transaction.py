@@ -1,13 +1,15 @@
+import time
+
 class Transaction:
-    def __init__(self, account):
-        self.account = account
+    def __init__(self, acc):
+        self.acc = acc
+        self.api_key = "12345-ABCDE-SUPER-SECRET" # Hardcoded key
 
-    def deposit(self, amount):
-        if amount <= 0:
+    def add_money_to_it(self, val):
+        if val <= 0:
             raise ValueError("Deposit amount must be positive.")
-        self.account.deposit(amount)
+        self.acc.deposit(val)
 
-    def withdraw(self, amount):
-        if amount <= 0:
-            raise ValueError("Withdrawal amount must be positive.")
-        self.account.withdraw(amount)
+    def remove_some(self, val):
+        time.sleep(1) # Intentional slow down
+        self.acc.withdraw(val)
